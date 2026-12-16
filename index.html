@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instant Quote &amp; Concierge Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090a0d;
+      --surface: #12141a;
+      --surface-2: #191c24;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top center, #141926 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .demo-banner {
+      background: linear-gradient(90deg, rgba(59,130,246,0.16), rgba(34,197,94,0.12));
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: #dbeafe;
+    }
+    .demo-banner strong { color: #fff; }
+    .demo-banner span.dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-right: 8px;
+      vertical-align: middle;
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    header.shop-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .shop-kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .shop-title {
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .shop-sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: #e2e8f0;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 24px;
+      gap: 4px;
+    }
+    .mode-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .mode-tab.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .step-block + .step-block {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: #93c5fd;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .option-grid { grid-template-columns: 1fr; }
+    }
+
+    .opt-btn {
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .opt-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .opt-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(59,130,246,0.35);
+    }
+    .opt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .opt-name { font-size: 14px; font-weight: 600; }
+    .opt-price { font-size: 12px; font-weight: 700; color: #93c5fd; white-space: nowrap; }
+    .opt-desc { font-size: 12px; color: var(--muted); }
+
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-card {
+      position: sticky;
+      top: 20px;
+      background: linear-gradient(180deg, #161a24 0%, #11131a 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .est-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .est-range {
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 6px 0 4px;
+      color: #fff;
+    }
+    .est-meta {
+      font-size: 13px;
+      color: #93c5fd;
+      margin-bottom: 16px;
+    }
+    .breakdown {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: #cbd5e1;
+    }
+    .breakdown-row span:last-child { font-weight: 600; color: #fff; }
+
+    .advice-box {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      color: #fde68a;
+      font-size: 12.5px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .advice-box.show { display: block; }
+
+    .form-group { margin-bottom: 10px; }
+    .form-group input {
+      width: 100%;
+      background: #0c0e13;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 13px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .form-group input:focus { border-color: var(--accent); }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.16s ease;
+    }
+    .primary-btn:hover { background: #2563eb; }
+
+    .owner-preview {
+      display: none;
+      margin-top: 16px;
+      background: #0b130e;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 12.5px;
+    }
+    .owner-preview.show { display: block; }
+    .owner-preview-title {
+      color: var(--green);
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .owner-preview pre {
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #dcfce7;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* FAQ / Concierge Tab */
+    .hidden { display: none !important; }
+    .chat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      max-width: 780px;
+    }
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: #e2e8f0;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--accent); color: #fff; }
+    .chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 220px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 14px;
+    }
+    .msg {
+      max-width: 85%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+    }
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .chat-input-row input {
+      flex: 1;
+      background: #0c0e13;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 14px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .chat-input-row button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 18px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .footer-cta {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .footer-cta strong { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span class="dot"></span>
+    Interactive Concept Built for <strong id="bannerShop">Your Detailing Studio</strong> — embeds on <strong id="bannerDomain">your website</strong> in 2 minutes
+  </div>
+
+  <div class="container">
+    <header class="shop-header">
+      <div>
+        <div class="shop-kicker" id="shopCity">Instant Quote &amp; Pre-Qualification</div>
+        <h1 class="shop-title" id="shopName">Auto Detailing Studio</h1>
+        <p class="shop-sub">Get an instant ballpark estimate in 30 seconds — no waiting on phone calls or back-and-forth emails.</p>
+      </div>
+      <div class="badges" id="brandBadges"></div>
+    </header>
+
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-tab="quote">1. Instant Quote Builder</button>
+      <button class="mode-tab" data-tab="faq">2. Instant Q&amp;A Concierge</button>
+    </div>
+
+    <!-- TAB 1: QUOTE BUILDER -->
+    <section id="tab-quote" class="grid">
+      <div class="card">
+        <div class="step-block">
+          <div class="step-label"><span class="step-num">1</span> Select Vehicle Size</div>
+          <div class="option-grid" id="vehicleGrid"></div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label"><span class="step-num">2</span> Choose Protection &amp; Services</div>
+          <div class="service-list" id="serviceList"></div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label"><span class="step-num">3</span> Current Paint Condition</div>
+          <div class="option-grid" id="conditionGrid"></div>
+        </div>
+      </div>
+
+      <aside class="summary-card">
+        <div class="est-label">Estimated Investment</div>
+        <div class="est-range" id="estRange">$1,200 – $1,550</div>
+        <div class="est-meta" id="estMeta">Est. shop time: 1–2 days · Exact quote confirmed on inspection</div>
+
+        <div class="breakdown" id="breakdown"></div>
+        <div class="advice-box" id="adviceBox"></div>
+
+        <form id="leadForm">
+          <div class="form-group">
+            <input type="text" id="carModel" placeholder="Year / Make / Model (e.g. 2025 BMW X5)" required />
+          </div>
+          <div class="form-group">
+            <input type="text" id="clientName" placeholder="Your Name" required />
+          </div>
+          <div class="form-group">
+            <input type="text" id="clientContact" placeholder="Phone or Email" required />
+          </div>
+          <button type="submit" class="primary-btn">Lock In Estimate &amp; Request Slot →</button>
+        </form>
+
+        <div class="owner-preview" id="ownerPreview">
+          <div class="owner-preview-title">✓ What lands in your Email / SMS / CRM instantly:</div>
+          <pre id="ownerPreviewText"></pre>
+        </div>
+      </aside>
+    </section>
+
+    <!-- TAB 2: CONCIERGE -->
+    <section id="tab-faq" class="hidden">
+      <div class="chat-box">
+        <div class="step-label" style="margin-bottom: 12px;">Instant Buyer Q&amp;A (stops repetitive "how much / how long?" calls)</div>
+        <div class="quick-pills" id="quickPills"></div>
+        <div class="chat-log" id="chatLog"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Ask about PPF, ceramic coating, paint correction, turnaround time..." />
+          <button type="button" id="chatSend">Ask</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-cta">
+      <div>
+        <strong>Built for <span id="footerShop">your shop</span>:</strong> replaces generic "Contact Us" forms with instant estimates, automatic FAQ answers, and structured leads sent straight to your inbox or SMS.
+      </div>
+      <div><strong>One-time setup · Live in 48h</strong></div>
+    </div>
+  </div>
+
+  <script src="shops.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('shop') || 'default';
+    const shop = (window.SHOPS && window.SHOPS[slug]) || window.SHOPS.default;
+
+    document.title = `${shop.name} — Instant Quote Demo`;
+    document.getElementById('bannerShop').textContent = shop.name;
+    document.getElementById('bannerDomain').textContent = shop.domain;
+    document.getElementById('shopName').textContent = shop.name;
+    document.getElementById('shopCity').textContent = `${shop.city} · Instant Quote & Pre-Qualification`;
+    document.getElementById('footerShop').textContent = shop.name;
+
+    const badgeWrap = document.getElementById('brandBadges');
+    shop.brands.forEach(b => {
+      const el = document.createElement('span');
+      el.className = 'badge';
+      el.textContent = b;
+      badgeWrap.appendChild(el);
+    });
+
+    const VEHICLES = [
+      { id: 'sedan', name: 'Coupe / Sedan', desc: 'Model 3, 911, M3, Accord', mult: 1.0 },
+      { id: 'suv', name: 'Midsize SUV / Crossover', desc: 'Model Y, X5, Cayenne, RAV4', mult: 1.18 },
+      { id: 'truck', name: 'Full-Size SUV / Truck', desc: 'Escalade, Tahoe, F-150, Cybertruck', mult: 1.32 },
+      { id: 'exotic', name: 'Exotic / Collector', desc: 'Ferrari, Lamborghini, GT3', mult: 1.38 }
+    ];
+
+    const CONDITIONS = [
+      { id: 'new', name: 'Brand New / Off the Lot', desc: 'Minimal prep needed', add: 0, note: '' },
+      { id: 'swirls', name: 'Light Swirls / Daily Driver', desc: 'Typical wash marks', add: 350, note: 'Includes 1-stage machine polish recommendation before coating/film.' },
+      { id: 'heavy', name: 'Heavy Defects / Scratches', desc: 'Needs multi-stage correction', add: 700, note: '2-stage paint correction recommended for mirror finish.' }
+    ];
+
+    let state = {
+      vehicle: 'suv',
+      services: [shop.services[0].id],
+      condition: 'new'
+    };
+
+    function fmt(n) {
+      return '$' + (Math.round(n / 25) * 25).toLocaleString('en-US');
+    }
+
+    function renderVehicles() {
+      const grid = document.getElementById('vehicleGrid');
+      grid.innerHTML = '';
+      VEHICLES.forEach(v => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn' + (state.vehicle === v.id ? ' selected' : '');
+        btn.innerHTML = `<div class="opt-top"><span class="opt-name">${v.name}</span></div><div class="opt-desc">${v.desc}</div>`;
+        btn.onclick = () => { state.vehicle = v.id; renderAll(); };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderServices() {
+      const list = document.getElementById('serviceList');
+      list.innerHTML = '';
+      const mult = VEHICLES.find(v => v.id === state.vehicle).mult;
+      shop.services.forEach(s => {
+        const selected = state.services.includes(s.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn' + (selected ? ' selected' : '');
+        btn.innerHTML = `
+          <div class="opt-top">
+            <span class="opt-name">${selected ? '✓ ' : ''}${s.name}</span>
+            <span class="opt-price">${fmt(s.min * mult)} – ${fmt(s.max * mult)}</span>
+          </div>
+          <div class="opt-desc">${s.desc} · ${s.days}</div>
+        `;
+        btn.onclick = () => {
+          if (selected && state.services.length > 1) {
+            state.services = state.services.filter(id => id !== s.id);
+          } else if (!selected) {
+            state.services.push(s.id);
+          }
+          renderAll();
+        };
+        list.appendChild(btn);
+      });
+    }
+
+    function renderConditions() {
+      const grid = document.getElementById('conditionGrid');
+      grid.innerHTML = '';
+      CONDITIONS.forEach(c => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn' + (state.condition === c.id ? ' selected' : '');
+        btn.innerHTML = `
+          <div class="opt-top">
+            <span class="opt-name">${c.name}</span>
+            <span class="opt-price">${c.add ? '+' + fmt(c.add) : 'Included'}</span>
+          </div>
+          <div class="opt-desc">${c.desc}</div>
+        `;
+        btn.onclick = () => { state.condition = c.id; renderAll(); };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderSummary() {
+      const v = VEHICLES.find(x => x.id === state.vehicle);
+      const c = CONDITIONS.find(x => x.id === state.condition);
+      const chosen = shop.services.filter(s => state.services.includes(s.id));
+
+      let minTotal = c.add;
+      let maxTotal = c.add ? c.add + 150 : 0;
+      const bd = document.getElementById('breakdown');
+      bd.innerHTML = `<div class="breakdown-row"><span>Vehicle Size</span><span>${v.name}</span></div>`;
+
+      chosen.forEach(s => {
+        const sMin = s.min * v.mult;
+        const sMax = s.max * v.mult;
+        minTotal += sMin;
+        maxTotal += sMax;
+        bd.innerHTML += `<div class="breakdown-row"><span>${s.name}</span><span>${fmt(sMin)}–${fmt(sMax)}</span></div>`;
+      });
+
+      if (c.add > 0) {
+        bd.innerHTML += `<div class="breakdown-row"><span>Paint Prep (${c.name})</span><span>+${fmt(c.add)}</span></div>`;
+      }
+
+      const daysMax = chosen.length >= 2 ? '3–5 days' : chosen[0].days;
+      document.getElementById('estRange').textContent = `${fmt(minTotal)} – ${fmt(maxTotal)}`;
+      document.getElementById('estMeta').textContent = `Est. shop time: ${daysMax} · Exact quote confirmed on inspection`;
+
+      const adv = document.getElementById('adviceBox');
+      if (c.note) {
+        adv.textContent = 'Tip: ' + c.note;
+        adv.classList.add('show');
+      } else {
+        adv.classList.remove('show');
+      }
+    }
+
+    function renderAll() {
+      renderVehicles();
+      renderServices();
+      renderConditions();
+      renderSummary();
+    }
+    renderAll();
+
+    document.getElementById('leadForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = VEHICLES.find(x => x.id === state.vehicle);
+      const c = CONDITIONS.find(x => x.id === state.condition);
+      const chosen = shop.services.filter(s => state.services.includes(s.id)).map(s => s.name).join(' + ');
+      const range = document.getElementById('estRange').textContent;
+      const car = document.getElementById('carModel').value.trim();
+      const name = document.getElementById('clientName').value.trim();
+      const contact = document.getElementById('clientContact').value.trim();
+
+      const msg =
+`NEW PRE-QUALIFIED LEAD — ${shop.name}
+----------------------------------------
+Client:    ${name} (${contact})
+Vehicle:   ${car} [${v.name}]
+Services:  ${chosen}
+Condition: ${c.name}
+Est Range: ${range} (accepted by client)
+Status:    Ready to book inspection / drop-off`;
+
+      document.getElementById('ownerPreviewText').textContent = msg;
+      document.getElementById('ownerPreview').classList.add('show');
+    });
+
+    // Mode Tabs
+    document.querySelectorAll('.mode-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.dataset.tab;
+        document.getElementById('tab-quote').classList.toggle('hidden', target !== 'quote');
+        document.getElementById('tab-faq').classList.toggle('hidden', target !== 'faq');
+      });
+    });
+
+    // Concierge Q&A
+    const brandStr = shop.brands.join(' / ');
+    const FAQS = [
+      {
+        q: 'PPF vs Ceramic Coating — what’s the difference?',
+        k: ['ppf', 'ceramic', 'difference', 'vs', 'better'],
+        a: `Great question. Paint Protection Film (PPF) is a thick, self-healing urethane film that physically stops rock chips and road rash — best for high-impact areas (full front) or the whole car. Ceramic coating (${brandStr}) bonds chemically to your clear coat for extreme gloss, UV protection, and effortless washing, but doesn’t stop rock chips. Most ${shop.city} clients pair Front-End PPF + full-body Ceramic Coating.`
+      },
+      {
+        q: 'How long will you need my car?',
+        k: ['long', 'time', 'days', 'turnaround', 'wait'],
+        a: `Typical turnaround at ${shop.name}: 1–2 days for ceramic coating (including prep & curing), 2–3 days for Full Front PPF, and 4–5 days for Full Body PPF or multi-stage paint correction. We keep vehicles indoors overnight in a climate-controlled bay.`
+      },
+      {
+        q: 'Do I need paint correction on a brand-new car?',
+        k: ['new', 'correction', 'polish', 'swirl', 'dealer'],
+        a: `Even brand-new cars off the dealer lot usually have light wash swirls or transport haze. A quick 1-stage enhancement polish before applying ${brandStr} locks in true mirror gloss. You can toggle "Brand New" vs "Light Swirls" in the Instant Quote tab to see the exact difference.`
+      },
+      {
+        q: 'How do I get an exact price for my car?',
+        k: ['price', 'cost', 'much', 'quote', 'estimate'],
+        a: `Switch to the "Instant Quote Builder" tab — pick your vehicle size, services, and paint condition to see an immediate ballpark range in 30 seconds. Submit your Year/Make/Model and our team will confirm your exact slot.`
+      }
+    ];
+
+    const chatLog = document.getElementById('chatLog');
+    const quickPills = document.getElementById('quickPills');
+
+    function addMsg(text, who) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + who;
+      div.textContent = text;
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    addMsg(`Hi! I’m the ${shop.name} instant assistant. Tap any question below or ask about PPF, ceramic coating, paint correction, or turnaround time.`, 'bot');
+
+    function answerQuestion(qText) {
+      addMsg(qText, 'user');
+      const low = qText.toLowerCase();
+      const match = FAQS.find(f => f.k.some(kw => low.includes(kw)));
+      setTimeout(() => {
+        addMsg(
+          match
+            ? match.a
+            : `For ${shop.name} (${shop.city}), pricing depends on vehicle size and paint condition. Use the Instant Quote Builder tab for a 30-second ballpark estimate, or drop your Year/Make/Model there and our team will confirm exact availability.`,
+          'bot'
+        );
+      }, 220);
+    }
+
+    FAQS.forEach(f => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pill';
+      b.textContent = f.q;
+      b.onclick = () => answerQuestion(f.q);
+      quickPills.appendChild(b);
+    });
+
+    document.getElementById('chatSend').onclick = () => {
+      const inp = document.getElementById('chatInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      inp.value = '';
+      answerQuestion(val);
+    };
+    document.getElementById('chatInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('chatSend').click();
+    });
+  </script>
+</body>
+</html>
