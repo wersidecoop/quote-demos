@@ -3,28 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guide Price Estimator — Mo's Valeting &amp; PPF</title>
+  <title>Interactive Guide Price | Mo's Valeting &amp; PPF</title>
+  <meta name="description" content="Build a tailored XPEL PPF, ceramic coating, paint correction or valeting guide price for your car in Braintree and Essex." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --black: #0A0A0B;
+      --bg: #080809;
       --surface: #111113;
-      --elev: #18181C;
-      --line: rgba(255, 255, 255, 0.09);
-      --line-2: rgba(255, 255, 255, 0.18);
+      --surface-2: #161619;
+      --inset: #0B0B0D;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-2: rgba(255, 255, 255, 0.16);
       --white: #FFFFFF;
-      --text: #F2F2F4;
-      --muted: #A2A2AA;
-      --muted-2: #71717B;
+      --text: #F2F2F5;
+      --muted: #9898A2;
+      --muted-2: #686873;
       --red: #E11B22;
-      --red-dark: #A9131A;
-      --red-soft: rgba(225, 27, 34, 0.12);
+      --red-hover: #C8161C;
+      --red-soft: rgba(225, 27, 34, 0.07);
+      --red-border: rgba(225, 27, 34, 0.9);
       --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
       --body: "Inter", system-ui, -apple-system, sans-serif;
-      --r: 4px;
-      --r-lg: 8px;
       --ease: cubic-bezier(0.23, 1, 0.32, 1);
     }
 
@@ -33,254 +34,528 @@
 
     body {
       font-family: var(--body);
-      background: var(--black);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.5;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Header */
     .topbar {
       border-bottom: 1px solid var(--line);
-      background: var(--black);
+      background: var(--bg);
     }
     .topbar-inner {
-      max-width: 1080px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 12px 24px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 16px;
     }
-    .brand { display: flex; align-items: baseline; gap: 12px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 3px;
+      background: var(--red);
+      color: var(--white);
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
     .brand-name {
       font-family: var(--display);
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: -0.01em;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       color: var(--white);
     }
     .brand-loc {
-      font-size: 12px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--muted-2);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      margin-top: 2px;
     }
-    .concept-tag { font-size: 12px; color: var(--muted); }
-    .concept-tag strong { color: var(--text); font-weight: 500; }
-
-    .wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 40px 24px 72px;
-    }
-
-    .intro { margin-bottom: 32px; max-width: 620px; }
-    .eyebrow {
-      font-family: var(--display);
+    .concept-note {
       font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--red);
-      margin-bottom: 10px;
+      color: var(--muted);
     }
-    .intro h1 {
-      font-family: var(--display);
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
+    .concept-note strong {
       color: var(--white);
-      margin-bottom: 10px;
-    }
-    .intro p { font-size: 15px; color: var(--muted); }
-
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.95fr);
-      gap: 36px;
-      align-items: start;
-    }
-    @media (max-width: 840px) {
-      .layout { grid-template-columns: 1fr; gap: 28px; }
+      font-weight: 600;
     }
 
-    .steps { border-top: 1px solid var(--line); }
-    .step { padding: 26px 0; border-bottom: 1px solid var(--line); }
-    .step-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
+    /* Main container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px 32px;
+    }
+
+    /* Compact Hero */
+    .hero {
       margin-bottom: 16px;
     }
-    .step-title {
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-family: var(--display);
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--red);
+    }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(28px, 3.6vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      line-height: 1.02;
       color: var(--white);
-      letter-spacing: -0.01em;
+      margin-bottom: 8px;
     }
-    .step-num {
+    .hero-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .hero-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 540px;
+    }
+    .hero-cue {
       font-family: var(--display);
-      font-size: 12px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--muted-2);
-      margin-right: 10px;
-      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
-    .step-hint { font-size: 12px; color: var(--muted-2); }
+    .hero-cue span.arrow {
+      color: var(--red);
+      font-size: 13px;
+      line-height: 1;
+    }
 
+    /* Horizontal Stepper Bar */
+    .stepper {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 11px 20px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .step-pill {
+      background: none;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      padding: 2px 0;
+      font-family: var(--display);
+      text-align: left;
+      transition: opacity 140ms ease;
+    }
+    .step-pill:disabled {
+      cursor: default;
+      opacity: 0.55;
+    }
+    .step-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--line-2);
+      color: var(--muted-2);
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .step-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted-2);
+      transition: color 150ms ease;
+    }
+    .step-pill.is-active .step-dot {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+    .step-pill.is-active .step-label {
+      color: var(--white);
+    }
+    .step-pill.is-done .step-dot {
+      background: rgba(225, 27, 34, 0.14);
+      border-color: var(--red);
+      color: var(--red);
+    }
+    .step-pill.is-done .step-label {
+      color: var(--text);
+    }
+
+    /* Two-column Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.58fr) minmax(320px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 20px 22px;
+    }
+
+    .panel-kicker {
+      font-family: var(--display);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 4px;
+    }
+    .panel-title {
+      font-family: var(--display);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .panel-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* Vehicle 2x2 Grid */
     .veh-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: 10px;
     }
-    @media (max-width: 500px) {
-      .veh-grid { grid-template-columns: 1fr; }
-    }
-
-    .opt {
-      width: 100%;
+    .veh-card {
+      position: relative;
       text-align: left;
-      background: var(--surface);
+      background: var(--inset);
       border: 1px solid var(--line);
-      border-radius: var(--r);
-      padding: 13px 15px;
-      color: var(--text);
-      font-family: var(--body);
+      border-radius: 4px;
+      padding: 13px 15px 12px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 3px;
       transition: border-color 140ms ease, background-color 140ms ease, transform 120ms var(--ease);
     }
-    .opt:hover { border-color: var(--line-2); background: var(--elev); }
-    .opt:active { transform: scale(0.985); }
-    .opt.is-selected {
-      background: var(--elev);
+    .veh-card:hover {
+      border-color: var(--line-2);
+      background: var(--surface-2);
+    }
+    .veh-card:active { transform: scale(0.99); }
+    .veh-card.is-selected {
       border-color: var(--red);
-      box-shadow: inset 3px 0 0 var(--red);
+      background: linear-gradient(180deg, rgba(225, 27, 34, 0.06) 0%, rgba(225, 27, 34, 0.02) 100%);
     }
 
-    .opt-row {
+    .card-top {
       display: flex;
+      align-items: flex-start;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      width: 100%;
+      margin-bottom: 8px;
     }
-    .opt-name { font-size: 14px; font-weight: 500; color: var(--white); }
-    .opt-price {
-      font-family: var(--display);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
+    .car-svg {
+      width: 108px;
+      height: 36px;
+      color: #888894;
+      transition: color 140ms ease;
     }
-    .opt.is-selected .opt-price { color: var(--white); }
-    .opt-sub { font-size: 12.5px; color: var(--muted); }
+    .veh-card.is-selected .car-svg {
+      color: var(--red);
+    }
+    .radio-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid var(--line-2);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .veh-card.is-selected .radio-circle,
+    .pkg-card.is-selected .radio-circle,
+    .cond-card.is-selected .radio-circle {
+      background: var(--red);
+      border-color: var(--red);
+    }
+    .radio-circle svg {
+      width: 10px;
+      height: 10px;
+      opacity: 0;
+      color: var(--white);
+      transition: opacity 140ms ease;
+    }
+    .veh-card.is-selected .radio-circle svg,
+    .pkg-card.is-selected .radio-circle svg,
+    .cond-card.is-selected .radio-circle svg {
+      opacity: 1;
+    }
 
-    .cat-bar { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-    .cat-btn {
-      background: transparent;
+    .veh-name {
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+    .veh-examples {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .veh-factor {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-family: var(--display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted-2);
+    }
+    .veh-factor strong {
+      font-size: 11px;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    /* Category Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--inset);
       border: 1px solid var(--line);
-      border-radius: var(--r);
-      padding: 7px 12px;
-      font-family: var(--body);
-      font-size: 13px;
-      font-weight: 500;
+      border-radius: 4px;
+      padding: 8px 13px;
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       color: var(--muted);
       cursor: pointer;
       transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
     }
-    .cat-btn:hover { color: var(--white); border-color: var(--line-2); }
-    .cat-btn.is-active {
+    .tab-btn:hover { color: var(--white); border-color: var(--line-2); }
+    .tab-btn.is-active {
       background: var(--white);
-      color: var(--black);
       border-color: var(--white);
-      font-weight: 600;
+      color: var(--bg);
     }
 
-    .stack { display: flex; flex-direction: column; gap: 8px; }
-
-    .sheet {
-      position: sticky;
-      top: 24px;
-      background: var(--surface);
-      border: 1px solid var(--line-2);
-      border-radius: var(--r-lg);
-      padding: 24px;
-    }
-    .sheet-label {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted-2);
-      margin-bottom: 6px;
-    }
-    .price-figure {
-      font-family: var(--display);
-      font-size: clamp(30px, 4vw, 38px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--white);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-    }
-    .price-note {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 6px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .summary-list {
-      padding: 16px 0;
-      border-bottom: 1px solid var(--line);
+    /* Package & Condition Cards */
+    .stack {
       display: flex;
       flex-direction: column;
       gap: 9px;
-      font-size: 13px;
     }
-    .summary-row { display: flex; justify-content: space-between; gap: 14px; }
-    .summary-row span:first-child { color: var(--muted); }
-    .summary-row span:last-child {
-      color: var(--text);
-      font-weight: 500;
-      text-align: right;
-      font-variant-numeric: tabular-nums;
+    .pkg-card, .cond-card {
+      text-align: left;
+      background: var(--inset);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 13px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 140ms ease, background-color 140ms ease, transform 120ms var(--ease);
     }
-
-    .prep-note {
-      display: none;
-      margin-top: 14px;
-      padding: 10px 12px;
-      background: var(--red-soft);
-      border-left: 2px solid var(--red);
-      border-radius: 0 var(--r) var(--r) 0;
-      font-size: 12.5px;
-      color: var(--text);
+    .pkg-card:hover, .cond-card:hover {
+      border-color: var(--line-2);
+      background: var(--surface-2);
     }
-    .prep-note.is-visible { display: block; }
-
-    .enquiry-form {
-      margin-top: 18px;
+    .pkg-card:active, .cond-card:active { transform: scale(0.992); }
+    .pkg-card.is-selected, .cond-card.is-selected {
+      border-color: var(--red);
+      background: linear-gradient(90deg, rgba(225, 27, 34, 0.06) 0%, rgba(225, 27, 34, 0.015) 100%);
+    }
+    .pkg-main {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 3px;
+      min-width: 0;
     }
-    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .pkg-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pkg-name {
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .pop-tag {
+      font-family: var(--display);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 2px;
+      background: var(--red);
+      color: var(--white);
+    }
+    .pkg-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .pkg-meta {
+      font-family: var(--display);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted-2);
+      margin-top: 2px;
+    }
+    .pkg-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .pkg-price {
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Footer Buttons inside Left Panel */
+    .panel-actions {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .panel-actions.end {
+      justify-content: flex-end;
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--line-2);
+      border-radius: 4px;
+      padding: 10px 16px;
+      font-family: var(--display);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .btn-ghost:hover { color: var(--white); border-color: var(--white); }
+
+    .btn-red {
+      background: var(--red);
+      border: none;
+      border-radius: 4px;
+      padding: 11px 20px;
+      font-family: var(--display);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--white);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 140ms ease, transform 120ms var(--ease);
+    }
+    .btn-red:hover { background: var(--red-hover); }
+    .btn-red:active { transform: scale(0.985); }
+
+    /* Step 4 Form */
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .field label {
+      display: block;
+      font-family: var(--display);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
     .field input {
       width: 100%;
-      background: var(--black);
+      background: var(--inset);
       border: 1px solid var(--line-2);
-      border-radius: var(--r);
-      padding: 10px 12px;
+      border-radius: 4px;
+      padding: 11px 13px;
       color: var(--white);
       font-family: var(--body);
       font-size: 14px;
@@ -290,77 +565,248 @@
     .field input::placeholder { color: var(--muted-2); }
     .field input:focus { border-color: var(--white); }
 
-    .submit-btn {
-      margin-top: 4px;
-      width: 100%;
-      background: var(--red);
-      color: var(--white);
-      border: none;
-      border-radius: var(--r);
-      padding: 12px 16px;
+    /* Confirmation Preview */
+    .confirm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-family: var(--display);
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      cursor: pointer;
-      transition: background-color 140ms ease, transform 120ms var(--ease);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 6px;
     }
-    .submit-btn:hover { background: var(--red-dark); }
-    .submit-btn:active { transform: scale(0.985); }
-
-    .form-footnote {
-      font-size: 11.5px;
-      color: var(--muted-2);
-      text-align: center;
-      margin-top: 2px;
+    .brief-card {
+      background: var(--inset);
+      border: 1px solid var(--line-2);
+      border-radius: 4px;
+      padding: 14px 16px;
+      margin-top: 12px;
     }
-
-    .result-box {
-      display: none;
-      margin-top: 18px;
-      border-top: 1px solid var(--line);
-      padding-top: 16px;
-    }
-    .result-box.is-visible { display: block; }
-    .result-head {
+    .brief-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding-bottom: 10px;
       margin-bottom: 10px;
+      border-bottom: 1px solid var(--line);
     }
-    .result-title {
+    .brief-head span:first-child {
       font-family: var(--display);
       font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-weight: 700;
       color: var(--white);
     }
-    .reset-link {
-      background: none;
-      border: none;
+    .preview-pill {
+      font-family: var(--display);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border: 1px solid var(--line-2);
+      border-radius: 2px;
       color: var(--muted);
-      font-size: 12px;
-      cursor: pointer;
-      text-decoration: underline;
     }
-    .reset-link:hover { color: var(--white); }
-    .result-pre {
-      background: var(--black);
+    .brief-rows {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 16px;
+      font-size: 12.5px;
+    }
+    .brief-item label {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted-2);
+    }
+    .brief-item span {
+      color: var(--white);
+      font-weight: 500;
+    }
+    .direct-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .link-btn {
+      text-decoration: none;
+      background: var(--surface-2);
+      border: 1px solid var(--line-2);
+      border-radius: 4px;
+      padding: 9px 14px;
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--white);
+      transition: border-color 140ms ease;
+    }
+    .link-btn:hover { border-color: var(--white); }
+
+    /* Right Sticky Panel */
+    .summary {
+      position: sticky;
+      top: 16px;
+      background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--r);
-      padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
-      line-height: 1.55;
-      color: var(--text);
-      white-space: pre-wrap;
+      border-radius: 6px;
+      padding: 20px;
+    }
+    .sum-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .sum-kicker {
+      font-family: var(--display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted-2);
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+    .live-price {
+      font-family: var(--display);
+      font-size: clamp(28px, 3.2vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.08;
+      margin-bottom: 6px;
+    }
+    .live-sub {
+      font-size: 12px;
+      color: var(--muted);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
     }
 
+    .stat-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 10px 11px;
+    }
+    .stat-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--display);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted-2);
+      margin-bottom: 4px;
+    }
+    .stat-label svg {
+      width: 12px;
+      height: 12px;
+      color: var(--red);
+      flex-shrink: 0;
+    }
+    .stat-val {
+      font-family: var(--display);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 0 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+    }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kv-row span:first-child { color: var(--muted-2); }
+    .kv-row span:last-child {
+      color: var(--white);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .breakdown-box {
+      background: var(--inset);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+    }
+    .bd-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .bd-row span:first-child { color: var(--muted); }
+    .bd-row span:last-child {
+      font-family: var(--display);
+      color: var(--white);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sum-foot {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted-2);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+      .summary { position: static; }
+      .hero-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
     @media (max-width: 600px) {
-      .topbar-inner { flex-direction: column; align-items: flex-start; gap: 4px; }
-      .wrap { padding: 28px 16px 56px; }
-      .sheet { padding: 20px; }
+      .topbar-inner { padding: 12px 16px; }
+      .concept-note { display: none; }
+      .container { padding: 16px 16px 40px; }
+      .stepper { grid-template-columns: repeat(2, 1fr); gap: 8px 12px; }
+      .veh-grid { grid-template-columns: 1fr; }
+      .brief-rows { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -368,250 +814,404 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-name">Mo's Valeting</span>
-        <span class="brand-loc">Braintree &amp; Essex</span>
+        <div class="brand-mark">M</div>
+        <div class="brand-text">
+          <span class="brand-name">Mo's Valeting</span>
+          <span class="brand-loc">Braintree &amp; Essex</span>
+        </div>
       </div>
-      <div class="concept-tag">Interactive quote widget concept for <strong>mosvaleting.uk</strong></div>
+      <div class="concept-note">Interactive quote concept for <strong>mosvaleting.uk</strong></div>
     </div>
   </header>
 
-  <main class="wrap">
-    <div class="intro">
-      <div class="eyebrow">Guide price estimator</div>
-      <h1>Get a rough guide price in 30 seconds</h1>
-      <p>Select your vehicle size, service and current paint condition. Final quotes are always confirmed after inspecting the car.</p>
-    </div>
-
-    <div class="layout">
-      <div class="steps">
-        <section class="step">
-          <div class="step-head">
-            <h2 class="step-title"><span class="step-num">01</span>Vehicle size</h2>
-          </div>
-          <div class="veh-grid" id="vehicleGrid"></div>
-        </section>
-
-        <section class="step">
-          <div class="step-head">
-            <h2 class="step-title"><span class="step-num">02</span>Service</h2>
-            <span class="step-hint">Prices from mosvaleting.uk</span>
-          </div>
-          <div class="cat-bar" id="catBar"></div>
-          <div class="stack" id="serviceList"></div>
-        </section>
-
-        <section class="step">
-          <div class="step-head">
-            <h2 class="step-title"><span class="step-num">03</span>Current paint condition</h2>
-          </div>
-          <div class="stack" id="conditionList"></div>
-        </section>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Interactive guide price</div>
+      <h1>Build your guide price.</h1>
+      <div class="hero-row">
+        <p class="hero-sub">Three details. One clear estimate for XPEL paint protection, paint correction, ceramic coating or valeting.</p>
+        <div class="hero-cue">Configure <span class="arrow">↘</span> Enquire</div>
       </div>
+    </section>
 
-      <aside class="sheet">
-        <div class="sheet-label">Guide price</div>
-        <div class="price-figure" id="priceFigure">£1,400 – £1,650</div>
-        <div class="price-note" id="priceNote">Braintree studio · Est. 2–3 days</div>
+    <nav class="stepper" id="stepperBar" aria-label="Estimator steps"></nav>
 
-        <div class="summary-list" id="summaryList"></div>
-        <div class="prep-note" id="prepNote"></div>
+    <div class="workspace">
+      <section class="panel" id="leftPanel"></section>
 
-        <form class="enquiry-form" id="enquiryForm">
-          <div class="field">
-            <label for="carInput">Registration or make &amp; model</label>
-            <input id="carInput" type="text" placeholder="e.g. 2024 Porsche Macan / AB24 CDE" required />
-          </div>
-          <div class="field">
-            <label for="nameInput">Your name</label>
-            <input id="nameInput" type="text" placeholder="Full name" required />
-          </div>
-          <div class="field">
-            <label for="contactInput">Phone or email</label>
-            <input id="contactInput" type="text" placeholder="07... or name@email.co.uk" required />
-          </div>
-          <button type="submit" class="submit-btn">Send quote enquiry</button>
-          <div class="form-footnote">Sends straight to info@mosvaleting.uk — no obligation</div>
-        </form>
-
-        <div class="result-box" id="resultBox">
-          <div class="result-head">
-            <span class="result-title">What lands in info@mosvaleting.uk</span>
-            <button type="button" class="reset-link" id="resetBtn">Edit</button>
-          </div>
-          <pre class="result-pre" id="resultPre"></pre>
+      <aside class="summary">
+        <div class="sum-top">
+          <span class="sum-kicker">Live guide price</span>
+          <span class="live-badge"><span class="live-dot"></span>Live</span>
         </div>
+        <div class="live-price" id="livePrice">£1,400 – £1,650</div>
+        <div class="live-sub">Tailored to your vehicle and selected preparation.</div>
+
+        <div class="stat-pair">
+          <div class="stat-box">
+            <div class="stat-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              Turnaround
+            </div>
+            <div class="stat-val" id="statTurnaround">2–3 days</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.5-6-11a6 6 0 1 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
+              Location
+            </div>
+            <div class="stat-val" id="statLocation">Braintree studio</div>
+          </div>
+        </div>
+
+        <div class="kv-list" id="kvList"></div>
+        <div class="breakdown-box" id="breakdownBox"></div>
+        <div class="sum-foot">Guide price only — final quote confirmed on inspection.</div>
       </aside>
     </div>
   </main>
 
   <script>
+    const CHECK_SVG = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2 5 8.7 9.5 3.5"/></svg>`;
+
+    const CAR_SVGS = {
+      small: `<svg class="car-svg" viewBox="0 0 120 42" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 28h7.5a6.5 6.5 0 0 1 13 0h49a6.5 6.5 0 0 1 13 0h11.5c2 0 3.5-1.2 3.5-3.2 0-2.6-2-4.8-5.5-5.8l-15-3-16-9.2c-3.2-1.8-7.5-2.3-13-2.3H42c-5.5 0-9.5 1.8-13 5.2L17.5 18.5C12.5 19.5 9 22 9 25.2c0 1.8 1.2 2.8 3 2.8Z"/>
+        <circle cx="26" cy="28.5" r="5.5"/><circle cx="88" cy="28.5" r="5.5"/>
+        <path d="M36 16.5h38l-11-6.5H45l-9 6.5Z"/>
+      </svg>`,
+      saloon: `<svg class="car-svg" viewBox="0 0 120 42" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 28h11a6.5 6.5 0 0 1 13 0h52a6.5 6.5 0 0 1 13 0h12c2 0 3-1.2 3-3 0-2.4-2.2-4.4-6-5.3l-17-3.2-15-9C69.5 5 64 4.5 58 4.5H44c-6 0-11 2-15 6L20 17.5l-10 2.5C7 21 5.5 23 5.5 25.5c0 1.6 1 2.5 2.5 2.5Z"/>
+        <circle cx="25.5" cy="28.5" r="5.5"/><circle cx="90.5" cy="28.5" r="5.5"/>
+        <path d="M33 16.5h41l-12-7.5H44.5L33 16.5Z"/>
+      </svg>`,
+      suv: `<svg class="car-svg" viewBox="0 0 120 42" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 27.5h9.5a7 7 0 0 1 14 0h48a7 7 0 0 1 14 0h11c2 0 3.5-1.3 3.5-3.3v-4.7c0-2.2-1.8-3.8-4.5-4.3l-15-2.7-9-8.5c-2.2-2-5-2.8-8.5-2.8H35c-5.2 0-8.5 1.8-11 5.8l-5.5 8.5-7 1.8C8.5 18 7 20 7 23.2c0 2.6 1.2 4.3 3 4.3Z"/>
+        <circle cx="26.5" cy="28" r="6"/><circle cx="88.5" cy="28" r="6"/>
+        <path d="M29 14.5h52l-7-7H35.5L29 14.5Z"/>
+      </svg>`,
+      van: `<svg class="car-svg" viewBox="0 0 120 42" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 28h10a6.5 6.5 0 0 1 13 0h51a6.5 6.5 0 0 1 13 0h10.5c2 0 3-1.2 3-3V14.5c0-3-1.5-5.5-5.5-7l-9-3.2c-2-.7-4.5-1-7.5-1H25c-4.5 0-7.5 2-9 6.2L12 19l-3 2c-1.5 1-2 2.2-2 4.2 0 1.8 1.2 2.8 3 2.8Z"/>
+        <circle cx="26.5" cy="28.5" r="5.5"/><circle cx="90.5" cy="28.5" r="5.5"/>
+        <path d="M24 14.5h69l-4-6.5H27l-3 6.5Z"/>
+      </svg>`
+    };
+
     const VEHICLES = [
-      { id: 'small',  name: 'Hatchback / Coupe',    sub: 'Golf, A3, 911, Mini',          mult: 1.00 },
-      { id: 'saloon', name: 'Saloon / Estate',      sub: '3 Series, C-Class, RS6',       mult: 1.10 },
-      { id: 'suv',    name: 'SUV / 4x4',            sub: 'Defender, Macan, Range Rover', mult: 1.22 },
-      { id: 'van',    name: 'Large SUV / Van',      sub: 'V-Class, Transporter, G-Wagon',mult: 1.30 }
+      { id: 'small',  name: 'Hatchback / Coupe', examples: 'Golf, A3, 911, Mini', mult: 1.00 },
+      { id: 'saloon', name: 'Saloon / Estate',   examples: '3 Series, C-Class, RS6', mult: 1.10 },
+      { id: 'suv',    name: 'SUV / 4x4',         examples: 'Defender, Macan, Range Rover', mult: 1.22 },
+      { id: 'van',    name: 'Large SUV / Van',   examples: 'V-Class, Transporter, G-Wagon', mult: 1.30 }
     ];
 
     const CATEGORIES = [
       { id: 'ppf',     label: 'XPEL PPF' },
-      { id: 'ceramic', label: 'Ceramic & Correction' },
+      { id: 'ceramic', label: 'Ceramic & Paint Correction' },
       { id: 'valet',   label: 'Valeting' }
     ];
 
     const SERVICES = [
-      { id: 'ppf-track', cat: 'ppf', name: 'Front Bumper & Impact Zones (XPEL)', desc: 'Self-healing film on high-impact areas', min: 990, max: 1150, loc: 'Braintree studio', days: '1–2 days', prepEligible: true },
-      { id: 'ppf-front', cat: 'ppf', name: 'Full Front End PPF (XPEL)',          desc: 'Bumper, full bonnet, wings, mirrors & headlights', min: 1400, max: 1650, loc: 'Braintree studio', days: '2–3 days', prepEligible: true },
-      { id: 'ppf-full',  cat: 'ppf', name: 'Full Body XPEL PPF',                 desc: 'Complete exterior stone-chip & scratch protection', min: 3000, max: 3600, loc: 'Braintree studio', days: '4–5 days', prepEligible: true },
-      { id: 'cer-1', cat: 'ceramic', name: 'Single-Stage Enhancement & Ceramic', desc: 'Light swirl removal sealed under multi-year ceramic', min: 350, max: 450, loc: 'Braintree studio', days: '1–2 days', prepEligible: false },
-      { id: 'cer-2', cat: 'ceramic', name: 'Multi-Stage Correction & Ceramic',   desc: 'Deep scratch & defect removal + full ceramic coating', min: 650, max: 850, loc: 'Braintree studio', days: '2–3 days', prepEligible: false },
-      { id: 'val-mini', cat: 'valet', name: 'Mini Valet', desc: 'Safe wash, vacuum, interior wipe-down & glass', min: 60, max: 75, loc: 'Studio or mobile (Essex)', days: '2–3 hours', prepEligible: false },
-      { id: 'val-full', cat: 'valet', name: 'Full Valet / Deep Clean', desc: 'Deep interior & exterior decon, fabrics & trims', min: 150, max: 190, loc: 'Studio or mobile (Essex)', days: 'Half day', prepEligible: false }
+      { id: 'ppf-track', cat: 'ppf', name: 'Front Bumper & Impact Zones (XPEL)', desc: 'Self-healing film on high-impact panels', min: 990, max: 1150, days: '1–2 days', loc: 'Braintree studio', popular: false, prepEligible: true },
+      { id: 'ppf-front', cat: 'ppf', name: 'Full Front End PPF (XPEL)',          desc: 'Bumper, full bonnet, wings, mirrors & headlights', min: 1400, max: 1650, days: '2–3 days', loc: 'Braintree studio', popular: true,  prepEligible: true },
+      { id: 'ppf-full',  cat: 'ppf', name: 'Full Body XPEL PPF',                 desc: 'Complete exterior stone-chip & scratch protection', min: 3000, max: 3600, days: '4–5 days', loc: 'Braintree studio', popular: false, prepEligible: true },
+      { id: 'cer-1', cat: 'ceramic', name: 'Single-Stage Enhancement & Ceramic', desc: 'Light swirl removal sealed under multi-year ceramic', min: 350, max: 450, days: '1–2 days', loc: 'Braintree studio', popular: false, prepEligible: false },
+      { id: 'cer-2', cat: 'ceramic', name: 'Multi-Stage Paint Correction & Ceramic', desc: 'Deep defect removal + full ceramic protection', min: 650, max: 850, days: '2–3 days', loc: 'Braintree studio', popular: true,  prepEligible: false },
+      { id: 'val-mini', cat: 'valet', name: 'Mini Valet', desc: 'Safe wash, vacuum, interior wipe-down & glass', min: 60, max: 75, days: '2–3 hours', loc: 'Studio or mobile (Essex)', popular: false, prepEligible: false },
+      { id: 'val-full', cat: 'valet', name: 'Full Valet / Deep Clean', desc: 'Deep interior & exterior decon, fabrics & trims', min: 150, max: 190, days: 'Half day', loc: 'Studio or mobile (Essex)', popular: true,  prepEligible: false }
     ];
 
     const CONDITIONS = [
-      { id: 'new',    name: 'New or well-maintained paint', sub: 'Minimal prep required before protection', addMin: 0, addMax: 0, note: '' },
-      { id: 'swirls', name: 'Light wash swirls / daily driver', sub: 'Typical hand-wash marks in direct sun', addMin: 180, addMax: 250, note: 'Includes allowance for a single-stage machine polish before applying XPEL film.' },
-      { id: 'heavy',  name: 'Noticeable scratches or dull finish', sub: 'Needs multi-stage machine correction first', addMin: 350, addMax: 450, note: 'Multi-stage paint correction recommended before film so defects are not sealed underneath.' }
+      { id: 'new',    name: 'New or well-maintained paint', sub: 'Minimal prep required before protection', addMin: 0, addMax: 0 },
+      { id: 'swirls', name: 'Light wash swirls / daily driver', sub: 'Includes 1-stage polish allowance before PPF', addMin: 180, addMax: 250 },
+      { id: 'heavy',  name: 'Noticeable scratches or dull finish', sub: 'Multi-stage correction recommended before PPF', addMin: 350, addMax: 450 }
+    ];
+
+    const STEPS_META = [
+      { num: 1, label: 'Vehicle' },
+      { num: 2, label: 'Service' },
+      { num: 3, label: 'Paintwork' },
+      { num: 4, label: 'Enquiry' }
     ];
 
     const state = {
-      vehicle: 'saloon',
+      step: 1,
+      maxReached: 1,
+      vehicle: 'small',
       category: 'ppf',
       service: 'ppf-front',
-      condition: 'new'
+      condition: 'new',
+      submitted: false,
+      enquiry: { car: '', name: '', contact: '', ref: '' }
     };
 
     function round10(n) { return Math.round(n / 10) * 10; }
     function gbp(n) { return '£' + round10(n).toLocaleString('en-GB'); }
 
-    function render() {
+    function goStep(n) {
+      state.step = n;
+      if (n > state.maxReached) state.maxReached = n;
+      if (n !== 4) state.submitted = false;
+      render();
+    }
+
+    function getPricing() {
       const veh = VEHICLES.find(v => v.id === state.vehicle);
       const srv = SERVICES.find(s => s.id === state.service);
       const cond = CONDITIONS.find(c => c.id === state.condition);
-
-      const vGrid = document.getElementById('vehicleGrid');
-      vGrid.innerHTML = '';
-      VEHICLES.forEach(v => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'opt' + (state.vehicle === v.id ? ' is-selected' : '');
-        b.innerHTML = `<div class="opt-name">${v.name}</div><div class="opt-sub">${v.sub}</div>`;
-        b.onclick = () => { state.vehicle = v.id; render(); };
-        vGrid.appendChild(b);
-      });
-
-      const cBar = document.getElementById('catBar');
-      cBar.innerHTML = '';
-      CATEGORIES.forEach(c => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'cat-btn' + (state.category === c.id ? ' is-active' : '');
-        b.textContent = c.label;
-        b.onclick = () => {
-          state.category = c.id;
-          const first = SERVICES.find(s => s.cat === c.id);
-          if (first) state.service = first.id;
-          render();
-        };
-        cBar.appendChild(b);
-      });
-
-      const sList = document.getElementById('serviceList');
-      sList.innerHTML = '';
-      SERVICES.filter(s => s.cat === state.category).forEach(s => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'opt' + (state.service === s.id ? ' is-selected' : '');
-        const lo = gbp(s.min * veh.mult);
-        const hi = gbp(s.max * veh.mult);
-        b.innerHTML = `
-          <div class="opt-row">
-            <span class="opt-name">${s.name}</span>
-            <span class="opt-price">${lo} – ${hi}</span>
-          </div>
-          <div class="opt-sub">${s.desc} · ${s.days}</div>
-        `;
-        b.onclick = () => { state.service = s.id; render(); };
-        sList.appendChild(b);
-      });
-
-      const condList = document.getElementById('conditionList');
-      condList.innerHTML = '';
-      CONDITIONS.forEach(c => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'opt' + (state.condition === c.id ? ' is-selected' : '');
-        const extra = (srv.prepEligible && c.addMin > 0) ? `+${gbp(c.addMin)}` : (c.addMin === 0 ? 'Standard' : 'Noted');
-        b.innerHTML = `
-          <div class="opt-row">
-            <span class="opt-name">${c.name}</span>
-            <span class="opt-price">${extra}</span>
-          </div>
-          <div class="opt-sub">${c.sub}</div>
-        `;
-        b.onclick = () => { state.condition = c.id; render(); };
-        condList.appendChild(b);
-      });
-
+      const pkgLo = round10(srv.min * veh.mult);
+      const pkgHi = round10(srv.max * veh.mult);
       const addLo = srv.prepEligible ? cond.addMin : 0;
       const addHi = srv.prepEligible ? cond.addMax : 0;
-      const totalLo = srv.min * veh.mult + addLo;
-      const totalHi = srv.max * veh.mult + addHi;
+      return {
+        veh, srv, cond, pkgLo, pkgHi, addLo, addHi,
+        totalLo: pkgLo + addLo,
+        totalHi: pkgHi + addHi
+      };
+    }
 
-      document.getElementById('priceFigure').textContent = `${gbp(totalLo)} – ${gbp(totalHi)}`;
-      document.getElementById('priceNote').textContent = `${srv.loc} · Est. ${srv.days}`;
+    function renderStepper() {
+      const bar = document.getElementById('stepperBar');
+      bar.innerHTML = '';
+      STEPS_META.forEach(s => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = state.step === s.num;
+        const isDone = state.step > s.num || (state.submitted && s.num === 4);
+        btn.className = 'step-pill' + (isActive ? ' is-active' : '') + (isDone ? ' is-done' : '');
+        btn.disabled = s.num > state.maxReached && !isDone;
+        btn.innerHTML = `<span class="step-dot">${isDone ? CHECK_SVG : s.num}</span><span class="step-label">${s.label}</span>`;
+        btn.onclick = () => {
+          if (s.num <= state.maxReached) goStep(s.num);
+        };
+        bar.appendChild(btn);
+      });
+    }
 
-      document.getElementById('summaryList').innerHTML = `
-        <div class="summary-row"><span>Vehicle</span><span>${veh.name}</span></div>
-        <div class="summary-row"><span>Service</span><span>${srv.name}</span></div>
-        <div class="summary-row"><span>Paint condition</span><span>${cond.name}</span></div>
+    function renderSummary() {
+      const { veh, srv, cond, pkgLo, pkgHi, addLo, addHi, totalLo, totalHi } = getPricing();
+      document.getElementById('livePrice').textContent = `£${totalLo.toLocaleString('en-GB')} – £${totalHi.toLocaleString('en-GB')}`;
+      document.getElementById('statTurnaround').textContent = srv.days;
+      document.getElementById('statLocation').textContent = srv.loc;
+
+      document.getElementById('kvList').innerHTML = `
+        <div class="kv-row"><span>Vehicle</span><span>${veh.name}</span></div>
+        <div class="kv-row"><span>Package</span><span>${srv.name}</span></div>
+        <div class="kv-row"><span>Paintwork</span><span>${cond.name}</span></div>
       `;
 
-      const prepEl = document.getElementById('prepNote');
-      if (srv.prepEligible && cond.note) {
-        prepEl.textContent = cond.note;
-        prepEl.classList.add('is-visible');
-      } else {
-        prepEl.classList.remove('is-visible');
+      let bd = `
+        <div class="bd-row"><span>Size-adjusted package</span><span>£${pkgLo.toLocaleString('en-GB')} – £${pkgHi.toLocaleString('en-GB')}</span></div>
+        <div class="bd-row"><span>Vehicle factor</span><span>×${veh.mult.toFixed(2)}</span></div>
+      `;
+      if (addLo > 0) {
+        bd += `<div class="bd-row"><span>Paint prep allowance</span><span>+£${addLo} – £${addHi}</span></div>`;
+      }
+      document.getElementById('breakdownBox').innerHTML = bd;
+    }
+
+    function renderLeftPanel() {
+      const left = document.getElementById('leftPanel');
+      const { veh, srv, cond, totalLo, totalHi } = getPricing();
+
+      if (state.step === 1) {
+        left.innerHTML = `
+          <div class="panel-kicker">Step 1 of 3</div>
+          <h2 class="panel-title">What do you drive?</h2>
+          <p class="panel-sub">Choose the closest body style. This adjusts the guide price for the size of the vehicle.</p>
+          <div class="veh-grid" id="vehGrid"></div>
+          <div class="panel-actions end">
+            <button type="button" class="btn-red" id="toStep2">Choose your service →</button>
+          </div>
+        `;
+        const grid = document.getElementById('vehGrid');
+        VEHICLES.forEach(v => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'veh-card' + (state.vehicle === v.id ? ' is-selected' : '');
+          btn.innerHTML = `
+            <div class="card-top">
+              ${CAR_SVGS[v.id]}
+              <span class="radio-circle">${CHECK_SVG}</span>
+            </div>
+            <div class="veh-name">${v.name}</div>
+            <div class="veh-examples">${v.examples}</div>
+            <div class="veh-factor">Size factor <strong>×${v.mult.toFixed(2)}</strong></div>
+          `;
+          btn.onclick = () => { state.vehicle = v.id; render(); };
+          grid.appendChild(btn);
+        });
+        document.getElementById('toStep2').onclick = () => goStep(2);
+      }
+      else if (state.step === 2) {
+        left.innerHTML = `
+          <div class="panel-kicker">Step 2 of 3</div>
+          <h2 class="panel-title">What protection do you need?</h2>
+          <p class="panel-sub">Guide prices below are scaled for your ${veh.name.toLowerCase()} (×${veh.mult.toFixed(2)}).</p>
+          <div class="tabs" id="catTabs"></div>
+          <div class="stack" id="pkgStack"></div>
+          <div class="panel-actions">
+            <button type="button" class="btn-ghost" id="backTo1">← Back</button>
+            <button type="button" class="btn-red" id="toStep3">Assess paintwork →</button>
+          </div>
+        `;
+        const tabs = document.getElementById('catTabs');
+        CATEGORIES.forEach(c => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'tab-btn' + (state.category === c.id ? ' is-active' : '');
+          b.textContent = c.label;
+          b.onclick = () => {
+            state.category = c.id;
+            const first = SERVICES.find(s => s.cat === c.id);
+            if (first) state.service = first.id;
+            render();
+          };
+          tabs.appendChild(b);
+        });
+        const stack = document.getElementById('pkgStack');
+        SERVICES.filter(s => s.cat === state.category).forEach(s => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'pkg-card' + (state.service === s.id ? ' is-selected' : '');
+          b.innerHTML = `
+            <div class="pkg-main">
+              <div class="pkg-title-row">
+                <span class="pkg-name">${s.name}</span>
+                ${s.popular ? '<span class="pop-tag">Most popular</span>' : ''}
+              </div>
+              <div class="pkg-desc">${s.desc}</div>
+              <div class="pkg-meta">${s.loc} · ${s.days}</div>
+            </div>
+            <div class="pkg-right">
+              <span class="pkg-price">${gbp(s.min * veh.mult)} – ${gbp(s.max * veh.mult)}</span>
+              <span class="radio-circle">${CHECK_SVG}</span>
+            </div>
+          `;
+          b.onclick = () => { state.service = s.id; render(); };
+          stack.appendChild(b);
+        });
+        document.getElementById('backTo1').onclick = () => goStep(1);
+        document.getElementById('toStep3').onclick = () => goStep(3);
+      }
+      else if (state.step === 3) {
+        left.innerHTML = `
+          <div class="panel-kicker">Step 3 of 3</div>
+          <h2 class="panel-title">How is the paintwork?</h2>
+          <p class="panel-sub">If machine polishing is needed before PPF, we include an allowance so defects aren't sealed under film.</p>
+          <div class="stack" id="condStack"></div>
+          <div class="panel-actions">
+            <button type="button" class="btn-ghost" id="backTo2">← Back</button>
+            <button type="button" class="btn-red" id="toStep4">Continue to enquiry →</button>
+          </div>
+        `;
+        const stack = document.getElementById('condStack');
+        CONDITIONS.forEach(c => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'cond-card' + (state.condition === c.id ? ' is-selected' : '');
+          const badgeText = (srv.prepEligible && c.addMin > 0)
+            ? `+£${c.addMin} – £${c.addMax}`
+            : (c.addMin === 0 ? '+£0' : 'Noted');
+          b.innerHTML = `
+            <div class="pkg-main">
+              <div class="pkg-name">${c.name}</div>
+              <div class="pkg-desc">${c.sub}</div>
+            </div>
+            <div class="pkg-right">
+              <span class="pkg-price">${badgeText}</span>
+              <span class="radio-circle">${CHECK_SVG}</span>
+            </div>
+          `;
+          b.onclick = () => { state.condition = c.id; render(); };
+          stack.appendChild(b);
+        });
+        document.getElementById('backTo2').onclick = () => goStep(2);
+        document.getElementById('toStep4').onclick = () => goStep(4);
+      }
+      else if (state.step === 4 && !state.submitted) {
+        left.innerHTML = `
+          <div class="panel-kicker">Final step</div>
+          <h2 class="panel-title">Lock in your guide price</h2>
+          <p class="panel-sub">Send your vehicle details straight to Mo's Braintree studio for exact availability and confirmation.</p>
+          <form class="form-grid" id="enquiryForm">
+            <div class="field">
+              <label for="carInput">Registration or make &amp; model</label>
+              <input id="carInput" type="text" placeholder="e.g. 2024 Porsche Macan / AB24 CDE" required value="${state.enquiry.car}" />
+            </div>
+            <div class="field">
+              <label for="nameInput">Your name</label>
+              <input id="nameInput" type="text" placeholder="Full name" required value="${state.enquiry.name}" />
+            </div>
+            <div class="field">
+              <label for="contactInput">Phone or email</label>
+              <input id="contactInput" type="text" placeholder="07... or name@email.co.uk" required value="${state.enquiry.contact}" />
+            </div>
+            <div class="panel-actions">
+              <button type="button" class="btn-ghost" id="backTo3">← Back</button>
+              <button type="submit" class="btn-red">Send quote enquiry →</button>
+            </div>
+          </form>
+        `;
+        document.getElementById('backTo3').onclick = () => goStep(3);
+        document.getElementById('enquiryForm').onsubmit = (e) => {
+          e.preventDefault();
+          state.enquiry = {
+            car: document.getElementById('carInput').value.trim(),
+            name: document.getElementById('nameInput').value.trim(),
+            contact: document.getElementById('contactInput').value.trim(),
+            ref: 'MV-' + Math.random().toString(36).substring(2, 8).toUpperCase()
+          };
+          state.submitted = true;
+          render();
+        };
+      }
+      else {
+        const rangeStr = `£${totalLo.toLocaleString('en-GB')} – £${totalHi.toLocaleString('en-GB')}`;
+        left.innerHTML = `
+          <div class="confirm-badge">Enquiry brief ready · Ref ${state.enquiry.ref}</div>
+          <h2 class="panel-title">That's a useful brief.</h2>
+          <p class="panel-sub">Instead of a vague "how much for my car?" email, Mo receives every detail ready to quote and book.</p>
+          <div class="brief-card">
+            <div class="brief-head">
+              <span>What Mo receives in info@mosvaleting.uk</span>
+              <span class="preview-pill">Preview</span>
+            </div>
+            <div class="brief-rows">
+              <div class="brief-item"><label>Customer</label><span>${state.enquiry.name}</span></div>
+              <div class="brief-item"><label>Contact</label><span>${state.enquiry.contact}</span></div>
+              <div class="brief-item"><label>Vehicle</label><span>${state.enquiry.car} · ${veh.name}</span></div>
+              <div class="brief-item"><label>Service</label><span>${srv.name}</span></div>
+              <div class="brief-item"><label>Paint condition</label><span>${cond.name}</span></div>
+              <div class="brief-item"><label>Guide estimate</label><span>${rangeStr}</span></div>
+              <div class="brief-item"><label>Turnaround</label><span>${srv.days}</span></div>
+              <div class="brief-item"><label>Location</label><span>${srv.loc}</span></div>
+            </div>
+          </div>
+          <div class="direct-links">
+            <a class="link-btn" href="tel:07719224478">Call 07719 224478</a>
+            <a class="link-btn" href="mailto:info@mosvaleting.uk">Email studio</a>
+          </div>
+          <div class="panel-actions end">
+            <button type="button" class="btn-red" id="restartBtn">Start another estimate →</button>
+          </div>
+        `;
+        document.getElementById('restartBtn').onclick = () => {
+          state.step = 1;
+          state.maxReached = 1;
+          state.submitted = false;
+          state.enquiry = { car: '', name: '', contact: '', ref: '' };
+          render();
+        };
       }
     }
 
+    function render() {
+      renderStepper();
+      renderSummary();
+      renderLeftPanel();
+    }
+
     render();
-
-    const form = document.getElementById('enquiryForm');
-    const resultBox = document.getElementById('resultBox');
-    const resultPre = document.getElementById('resultPre');
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const veh = VEHICLES.find(v => v.id === state.vehicle);
-      const srv = SERVICES.find(s => s.id === state.service);
-      const cond = CONDITIONS.find(c => c.id === state.condition);
-      const range = document.getElementById('priceFigure').textContent;
-      const car = document.getElementById('carInput').value.trim();
-      const name = document.getElementById('nameInput').value.trim();
-      const contact = document.getElementById('contactInput').value.trim();
-
-      resultPre.textContent =
-`To: info@mosvaleting.uk
-Subject: Quote enquiry — ${car} (${srv.name})
-
-Customer:   ${name}
-Contact:    ${contact}
-Vehicle:    ${car} (${veh.name})
-Service:    ${srv.name}
-Paint:      ${cond.name}
-Guide est:  ${range} (shown to customer)
-Location:   ${srv.loc}`;
-
-      form.style.display = 'none';
-      resultBox.classList.add('is-visible');
-    });
-
-    document.getElementById('resetBtn').addEventListener('click', () => {
-      resultBox.classList.remove('is-visible');
-      form.style.display = 'flex';
-    });
   </script>
 </body>
 </html>
